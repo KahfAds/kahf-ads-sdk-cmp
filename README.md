@@ -40,7 +40,7 @@ maven {
 }
 
 // shared module build.gradle.kts -> commonMain.dependencies
-implementation("co.uk.kahf.kahfAds.cmp:kahf-ads-cmp:0.2.29")
+implementation("co.uk.kahf.kahfAds.cmp:kahf-ads-cmp:0.2.30")
 ```
 
 The `INTERNET` and `ACCESS_NETWORK_STATE` permissions are merged into your Android manifest
@@ -52,7 +52,7 @@ In Xcode choose **File > Add Package Dependencies** and enter
 `https://github.com/KahfAds/kahf-ads-sdk-cmp`, or add it to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/KahfAds/kahf-ads-sdk-cmp", from: "0.2.29")
+.package(url: "https://github.com/KahfAds/kahf-ads-sdk-cmp", from: "0.2.30")
 ```
 
 If your iOS app is a Compose Multiplatform shared module, use the Gradle dependency above instead.
@@ -217,7 +217,7 @@ NativeAdView(
 |---|---|---|
 | `screenName` | required | Name of the slot. Ads are cached per screen name + placement + ad type, so give separate slots separate names |
 | `placementId` | required | See [Choose a placement](#2-choose-a-placement) |
-| `refreshIntervalInMillis` | `10_000` | Time between automatic refreshes. `0` or less turns refresh off |
+| `refreshIntervalInMillis` | `20_000` | Time between automatic refreshes. `0` or less turns refresh off |
 
 The view stays collapsed until an ad has loaded and expands with an animation when it appears.
 
@@ -248,8 +248,9 @@ All listener methods are optional, so override only the ones you need.
 | Ad image failed to load (`onAdFailedToLoad`) | The network that served the ad |
 | In-house ad loaded / clicked / failed | `fallbackAdImpressionListener` (`onFallbackAdLoaded`, `onFallbackAdClicked`, `onFallbackAdFailedToLoad`) |
 
-`onAdLoaded` and `onFallbackAdLoaded` fire when the ad image is displayed, which is also when the
-impression is reported. They fire again after each refresh.
+`onAdLoaded` and `onFallbackAdLoaded` fire when the ad image is displayed, and again when a refresh
+shows a new ad. The impression is reported separately, once at least half of the ad has been on
+screen for 1 second with the app in the foreground. Auto-refresh pauses while the ad is off screen.
 
 ### Handling clicks
 

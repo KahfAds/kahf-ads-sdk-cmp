@@ -1,5 +1,6 @@
 package com.kahfads.cmp.example
 
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -36,6 +37,8 @@ fun AndroidAppWrapper() {
                     fallbackPublisherId = "muslims-day",
                     language = "bn",
                     primaryColor = Color(0xFF1B7A3D),
+                    // Debug builds get free test ads only; release builds get real, billable ads.
+                    isDebug = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0,
                 ),
                 context = context.applicationContext
             )
