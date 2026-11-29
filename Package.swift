@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "KahfAdsCmp",
-            url: "https://github.com/KahfAds/kahf-ads-sdk-cmp/releases/download/0.2.29/KahfAdsCmp-0.2.29.zip",
-            checksum: "a6b4b7fcdbaeb1d7107db218746c4e9babeddebb22e1e2c5ea74c42bd30a4559"
+            url: "https://github.com/KahfAds/kahf-ads-sdk-cmp/releases/download/0.2.30/KahfAdsCmp-0.2.30.zip",
+            checksum: "4571d6a66a4c263d4d789d98247c0b86c52717693b7124687955e037bd1e9a49"
         )
     ]
 )
